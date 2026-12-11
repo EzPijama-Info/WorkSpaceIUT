@@ -1,12 +1,9 @@
 <h1>Réserver un espace</h1>
-
 <div id="erreursForm" class="alert alert-danger d-none"></div>
-
 <form id="formReservation" action="?c=Reservation&a=enregistrer" method="post" novalidate
       data-tva="<?php echo htmlspecialchars(\App\Models\Reservation::TVA); ?>"
       data-prix-ecran="<?php echo htmlspecialchars(\App\Models\Reservation::PRIX_ECRAN); ?>"
       data-prix-cafe="<?php echo htmlspecialchars(\App\Models\Reservation::PRIX_CAFE); ?>">
-
     <div class="mb-3">
         <label for="espace_id" class="form-label">Espace</label>
         <select class="form-select" name="espace_id" id="espace_id" required>
@@ -20,7 +17,6 @@
             <?php } ?>
         </select>
     </div>
-
     <div class="row">
         <div class="col mb-3">
             <label for="date_reservation" class="form-label">Date</label>
@@ -36,9 +32,7 @@
             </select>
         </div>
     </div>
-
     <p id="disponibilite" role="status" hidden></p>
-
     <div class="mb-3">
         <div class="form-check form-check-inline">
             <input class="form-check-input" type="checkbox" name="options[]" value="ecran" id="optEcran">
