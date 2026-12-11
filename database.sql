@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS `reservations` (
   `options` varchar(250) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `prix_total` decimal(5,2) NOT NULL,
   PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_reservations_espace_date` (`espace_id`,`date_reservation`),
   KEY `espace_id` (`espace_id`),
   KEY `utilisateur_id` (`utilisateur_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

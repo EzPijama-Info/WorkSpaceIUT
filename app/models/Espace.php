@@ -8,7 +8,6 @@ use PDO;
 class Espace
 {
     private $conn;
-
     function __construct() {
         $database = new Database();
         $this->conn = $database->getConnection();
@@ -26,7 +25,7 @@ class Espace
                                         FROM espaces
                                         WHERE id = :id');
         $requete->execute(['id' => $id]);
-        return $requete->fetch(PDO::FETCH_ASSOC); // false si la salle n'existe pas
+        return $requete->fetch(PDO::FETCH_ASSOC);
     }
     public function tarifHoraireMax()
     {
@@ -37,6 +36,6 @@ class Espace
     public function capaciteMax()
     {
         $requete = $this->conn->query('SELECT MAX(capacite) FROM espaces');
-        return max(1, (int) $requete->fetchColumn());
+        return max(1,$requete->fetchColumn());
     }
 }

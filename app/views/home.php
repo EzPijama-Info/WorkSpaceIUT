@@ -1,6 +1,5 @@
 <main class="catalogue-espaces">
     <h1>Accueil</h1>
-
     <div class="filtres-catalogue">
         <div>
             <label for="capacite">

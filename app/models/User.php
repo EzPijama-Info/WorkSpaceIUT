@@ -7,13 +7,11 @@ require_once __DIR__ . '/../../config/Database.php';
 class User
 {
     private $conn;
-
     public function __construct()
     {
         $database = new Database();
         $this->conn = $database->getConnection();
     }
-
     public function findBy(array $params)
     {
         if (!$params || array_diff(array_keys($params), ['id', 'nom', 'email'])) {
@@ -26,12 +24,10 @@ class User
         $stmt->execute($params);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-
     public function add($nom, $email, $password)
     {
         $stmt = $this->conn->prepare('INSERT INTO users (nom, email, password, date_inscription)
             VALUES (:nom, :email, :password, NOW())');
         return $stmt->execute(['nom' => $nom, 'email' => $email, 'password' => $password]);
     }
-
 }

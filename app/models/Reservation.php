@@ -4,20 +4,15 @@ namespace App\Models;
 
 use Config\Database;
 use PDO;
-
 Class Reservation {
     private $conn;
-
     const PRIX_ECRAN = 5;
     const PRIX_CAFE = 3;
     const TVA = 0.20;
-
-    // Constructeur
     function __construct() {
         $database = new Database();
         $this->conn = $database->getConnection();
     }
-
     public static function calculerPrix($tarif_horaire, $duree, array $options) {
         $ht = $tarif_horaire * $duree;
         if (in_array('ecran', $options, true)) {
@@ -28,7 +23,6 @@ Class Reservation {
         }
         return round($ht * (1 + self::TVA), 2);
     }
-
     public function estDisponible($espace_id, $date) {
         $query = "SELECT COUNT(*) FROM reservations WHERE espace_id = :espace_id AND date_reservation = :date_reservation";
         $stmt = $this->conn->prepare($query);
@@ -37,8 +31,7 @@ Class Reservation {
         $stmt->execute();
         return $stmt->fetchColumn() == 0;
     }
-
-    public function pourUtilisateur(int $utilisateurId): array {
+    public function pourUtilisateur(int $utilisateurId){
         $stmt = $this->conn->prepare(
             'SELECT r.id, e.nom, r.date_reservation, r.duree, r.prix_total
              FROM reservations r JOIN espaces e ON e.id = r.espace_id
@@ -49,7 +42,7 @@ Class Reservation {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function annuler(int $id, int $utilisateurId): bool {
+    public function annuler(int $id, int $utilisateurId){
         $stmt = $this->conn->prepare(
             'DELETE FROM reservations WHERE id = :id AND utilisateur_id = :utilisateur_id'
         );
@@ -57,9 +50,10 @@ Class Reservation {
         return $stmt->rowCount() === 1;
     }
 
-    public function add($espace_id, $utilisateur_id, $date, $duree, $options, $prix_total) {
+    public function add($espace_id, $utilisateur_id, $date, $duree, $options, $prix_total){
         $query = "INSERT INTO reservations (espace_id, utilisateur_id, date_reservation, duree, options, prix_total)
-                  VALUES (:espace_id, :utilisateur_id, :date_reservation, :duree, :options, :prix_total)";
+                  VALUES (:espace_id, :utilisateur_id, :date_reservation, :duree, :options, :prix_total)
+                  ON DUPLICATE KEY UPDATE id = reservations.id";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':espace_id', $espace_id);
         $stmt->bindParam(':utilisateur_id', $utilisateur_id);
@@ -67,25 +61,10 @@ Class Reservation {
         $stmt->bindParam(':duree', $duree);
         $stmt->bindParam(':options', $options);
         $stmt->bindParam(':prix_total', $prix_total);
-        $this->conn->beginTransaction();
-        try {
-            // Sérialise les insertions pour un même espace sans bloquer les autres espaces.
-            $verrou = $this->conn->prepare('SELECT id FROM espaces WHERE id = :id FOR UPDATE');
-            $verrou->execute(['id' => $espace_id]);
-            if ($verrou->fetchColumn() === false || !$this->estDisponible($espace_id, $date)) {
-                $this->conn->rollBack();
-                return false;
-            }
-
-            $stmt->execute();
-            $id = $this->conn->lastInsertId();
-            $this->conn->commit();
-            return $id;
-        } catch (\Throwable $exception) {
-            if ($this->conn->inTransaction()) {
-                $this->conn->rollBack();
-            }
-            throw $exception;
+        $stmt->execute();
+        if ($stmt->rowCount() !== 1) {
+            return false;
         }
+        return $this->conn->lastInsertId();
     }
 }
