@@ -88,6 +88,12 @@ ALTER TABLE `reservations`
   ADD CONSTRAINT `reservations_ibfk_2` FOREIGN KEY (`utilisateur_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 COMMIT;
 
+INSERT INTO espaces (nom, capacite, tarif_horaire, equipements) VALUES
+('Salle Turing', 12, 25.00, 'Vidéoprojecteur, tableau blanc'),
+('Bureau partagé Ada', 4, 8.50, 'Wi-Fi, prises'),
+('Salle Lovelace', 8, 18.00, 'Écran 4K'),
+('Open space Hopper', 20, 40.00, 'Projecteur, sonorisation');
+
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
