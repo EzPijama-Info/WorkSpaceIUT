@@ -25,7 +25,8 @@
     <div class="row">
         <div class="col mb-3">
             <label for="date_reservation" class="form-label">Date</label>
-            <input type="date" class="form-control" name="date_reservation" id="date_reservation" required>
+            <input type="date" class="form-control" name="date_reservation" id="date_reservation"
+                   min="<?= date('Y-m-d', strtotime('tomorrow')) ?>" required>
         </div>
         <div class="col mb-3">
             <label for="duree" class="form-label">Durée</label>
@@ -36,6 +37,8 @@
             </select>
         </div>
     </div>
+
+    <p id="disponibilite" role="status" hidden></p>
 
     <div class="mb-3">
         <div class="form-check form-check-inline">
@@ -58,3 +61,4 @@
         <button type="submit" class="btn btn-primary" id="enregistrer">Confirmer la réservation</button>
     </div>
 </form>
+<script src="./script.js" defer></script>

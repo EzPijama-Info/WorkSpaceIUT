@@ -28,6 +28,7 @@
                         <p class="card-text"><?= (int) $espace['capacite'] ?> personnes</p>
                         <p class="card-text"><?= number_format((float) $espace['tarif_horaire'], 2, ',', ' ') ?> €/h</p>
                         <p class="card-text"><?= htmlspecialchars($espace['equipements'], ENT_QUOTES, 'UTF-8') ?></p>
+                        <a class="btn btn-outline-primary" href="?c=Reservation&amp;a=ajouter&amp;id=<?= (int) $espace['id'] ?>">Réserver</a>
                     </div>
                 </article>
             </div>

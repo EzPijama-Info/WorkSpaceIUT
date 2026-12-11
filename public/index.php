@@ -42,6 +42,42 @@ switch ($controller) {
                 break;
         }
         break;
+    case 'Reservation':
+        require_once __DIR__ . '/../app/controllers/ReservationController.php';
+        try {
+            $reservationController = new \App\Controllers\ReservationController();
+            switch ($action) {
+                case 'ajouter':
+                    $reservationController->ajouter(filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT));
+                    break;
+                case 'enregistrer':
+                    $reservationController->enregistrer();
+                    break;
+                case 'mesReservations':
+                    $reservationController->mesReservations();
+                    break;
+                case 'disponibilite':
+                    $reservationController->disponibilite();
+                    return;
+                case 'annuler':
+                    $reservationController->annuler();
+                    return;
+                default:
+                    $pageTrouvee = false;
+                    break;
+            }
+        } catch (PDOException $exception) {
+            error_log($exception->getMessage());
+            http_response_code(503);
+            if (in_array($action, ['disponibilite', 'annuler'], true)) {
+                header('Content-Type: application/json; charset=utf-8');
+                header('Cache-Control: no-store');
+                echo json_encode(['erreur' => 'Le service de réservation est temporairement indisponible.']);
+                return;
+            }
+            echo '<p role="alert">Le service de réservation est temporairement indisponible.</p>';
+        }
+        break;
     default:
         $pageTrouvee = false;
         break;

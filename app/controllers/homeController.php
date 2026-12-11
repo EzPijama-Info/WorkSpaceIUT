@@ -2,8 +2,7 @@
 
 namespace App\R301\Controller;
 
-use App\R301\Model\Database;
-use Espace;
+use App\Models\Espace;
 
 require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../models/Espace.php';
@@ -11,7 +10,7 @@ require_once __DIR__ . '/../models/Espace.php';
 class homeController {
     public function home()
     {
-        $modeleEspace = new Espace((new Database())->getConnection());
+        $modeleEspace = new Espace();
         $espaces = $modeleEspace->tous();
         $capaciteMax = $modeleEspace->capaciteMax();
         $tarifMax = $modeleEspace->tarifHoraireMax();

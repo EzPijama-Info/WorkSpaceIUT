@@ -42,6 +42,25 @@ Class Reservation {
         return $stmt->fetchColumn() == 0;
     }
 
+    public function pourUtilisateur(int $utilisateurId): array {
+        $stmt = $this->conn->prepare(
+            'SELECT r.id, e.nom, r.date_reservation, r.duree, r.prix_total
+             FROM reservations r JOIN espaces e ON e.id = r.espace_id
+             WHERE r.utilisateur_id = :utilisateur_id
+             ORDER BY r.date_reservation, r.id'
+        );
+        $stmt->execute(['utilisateur_id' => $utilisateurId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function annuler(int $id, int $utilisateurId): bool {
+        $stmt = $this->conn->prepare(
+            'DELETE FROM reservations WHERE id = :id AND utilisateur_id = :utilisateur_id'
+        );
+        $stmt->execute(['id' => $id, 'utilisateur_id' => $utilisateurId]);
+        return $stmt->rowCount() === 1;
+    }
+
     public function add($espace_id, $utilisateur_id, $date, $duree, $options, $prix_total) {
         $query = "INSERT INTO reservations (espace_id, utilisateur_id, date_reservation, duree, options, prix_total)
                   VALUES (:espace_id, :utilisateur_id, :date_reservation, :duree, :options, :prix_total)";
@@ -52,7 +71,25 @@ Class Reservation {
         $stmt->bindParam(':duree', $duree);
         $stmt->bindParam(':options', $options);
         $stmt->bindParam(':prix_total', $prix_total);
-        $stmt->execute();
-        return $this->conn->lastInsertId();
+        $this->conn->beginTransaction();
+        try {
+            // Sérialise les insertions pour un même espace sans bloquer les autres espaces.
+            $verrou = $this->conn->prepare('SELECT id FROM espaces WHERE id = :id FOR UPDATE');
+            $verrou->execute(['id' => $espace_id]);
+            if ($verrou->fetchColumn() === false || !$this->estDisponible($espace_id, $date)) {
+                $this->conn->rollBack();
+                return false;
+            }
+
+            $stmt->execute();
+            $id = $this->conn->lastInsertId();
+            $this->conn->commit();
+            return $id;
+        } catch (\Throwable $exception) {
+            if ($this->conn->inTransaction()) {
+                $this->conn->rollBack();
+            }
+            throw $exception;
+        }
     }
 }
