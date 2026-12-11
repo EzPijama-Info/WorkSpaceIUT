@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Cosina</title>
+    <title>WorkspaceIUT</title>
     <!-- Bootstrap CSS and JS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -20,10 +20,10 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary justify-content-between mb-4 px-3" aria-label="Navigation principale">
     <ul class="navbar-nav flex-row align-items-center gap-2">
         <li class="nav-item"><a class="nav-link" href="?c=Home&a=index">Accueil</a></li>
-        <?php if (isset($_SESSION['identifiant'])) : ?>
+        <?php if (isset($_SESSION['nom'])) : ?>
             <li class="nav-item dropdown border-start ps-2">
                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Bienvenue <?= htmlspecialchars($_SESSION['identifiant'], ENT_QUOTES, 'UTF-8') ?>
+                    Bienvenue <?= htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8') ?>
                 </a>
                 <ul class="dropdown-menu">
                     <li><a class="dropdown-item" href="?c=User&a=profil">Mon profil</a></li>
@@ -37,7 +37,7 @@
         <?php endif; ?>
     </ul>
     <ul class="navbar-nav flex-row gap-2">
-        <?php if (isset($_SESSION['identifiant'])) : ?>
+        <?php if (isset($_SESSION['nom'])) : ?>
             <li class="nav-item"><a class="btn btn-outline-dark" href="?c=User&a=deconnexion">Déconnexion</a></li>
         <?php else : ?>
             <li class="nav-item"><a class="btn btn-outline-dark" href="?c=User&a=inscription">Inscription</a></li>

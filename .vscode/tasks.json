@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "sqlproj: Build workspaceiut",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"c:/wamp64/www/WorkSpaceIUT/workspaceiut/workspaceiut.sqlproj"
+			],
+			"problemMatcher": "$sqlproj-problem-matcher",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"detail": "Génère le projet SQL workspaceiut"
+		}
+	]
+}
