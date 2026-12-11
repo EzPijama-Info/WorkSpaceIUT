@@ -17,12 +17,12 @@
     <ul class="navbar-nav flex-row align-items-center gap-2">
         <li class="nav-item"><a class="nav-link" href="?c=Home&a=index">Accueil</a></li>
         <?php if (isset($_SESSION['nom'])) : ?>
+            <li class="nav-item"><a class="nav-link" href="?c=Reservation&amp;a=mesReservations">Mes réservations</a></li>
             <li class="nav-item border-start ps-2">
                 <span class="nav-link">
                     Bienvenue <?= htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8') ?>
                 </span>
             </li>
-            <li class="nav-item"><a class="nav-link" href="?c=Reservation&amp;a=mesReservations">Mes réservations</a></li>
         <?php endif; ?>
     </ul>
     <ul class="navbar-nav flex-row gap-2">
