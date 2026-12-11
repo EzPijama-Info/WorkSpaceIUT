@@ -1,22 +1,17 @@
 <?php
 
-require_once __DIR__ . '/Database.php';
+use App\R301\Model\Database;
+
+require_once __DIR__ . '/../../config/Database.php';
 
 class User
 {
     private $conn;
 
 
-    public function find($id)
-    {
-        $stmt = $this->conn->prepare('SELECT * FROM users WHERE id = :id');
-        $stmt->execute(['id' => $id]);
-        return $stmt->fetch(PDO::FETCH_ASSOC);
-    }
-
     public function findBy(array $params)
     {
-        if (!$params || array_diff(array_keys($params), ['id', 'identifiant', 'mail', 'isAdmin'])) {
+        if (!$params || array_diff(array_keys($params), ['id', 'nom', 'email'])) {
             throw new InvalidArgumentException('Critères de recherche utilisateur invalides.');
         }
         $conditions = array_map(function ($key) {
@@ -27,11 +22,11 @@ class User
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function add($identifiant, $mail, $password)
+    public function add($nom, $email, $password)
     {
-        $stmt = $this->conn->prepare('INSERT INTO users (identifiant, password, mail, create_time, isAdmin)
-            VALUES (:identifiant, :password, :mail, NOW(), 0)');
-        return $stmt->execute(['identifiant' => $identifiant, 'password' => $password, 'mail' => $mail]);
+        $stmt = $this->conn->prepare('INSERT INTO users (nom, email, password, date_inscription)
+            VALUES (:nom, :email, :password, NOW())');
+        return $stmt->execute(['nom' => $nom, 'email' => $email, 'password' => $password]);
     }
 
 }
