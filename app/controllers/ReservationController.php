@@ -8,7 +8,7 @@ use App\Models\Reservation;
 class ReservationController {
 
     private $reservationModel;
-    private $spaceModel;
+    private $espaceModel;
 
     public function __construct() {
         $this->reservationModel = new Reservation();

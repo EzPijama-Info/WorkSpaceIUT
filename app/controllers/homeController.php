@@ -2,8 +2,8 @@
 
 namespace App\R301\Controller;
 
-use App\R301\Model\Database;
-use Espace;
+use App\Models\Espace;
+use Config\Database;
 
 require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../models/Espace.php';
