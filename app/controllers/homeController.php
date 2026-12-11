@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../models/Espace.php';
 
 class homeController {
-    public function home(): void
+    public function home()
     {
         $modeleEspace = new Espace((new Database())->getConnection());
         $espaces = $modeleEspace->tous();
