@@ -1,6 +1,6 @@
 <?php
 
-use App\R301\Model\Database;
+use Config\Database;
 
 require_once __DIR__ . '/../../config/Database.php';
 
@@ -8,6 +8,11 @@ class User
 {
     private $conn;
 
+    public function __construct()
+    {
+        $database = new Database();
+        $this->conn = $database->getConnection();
+    }
 
     public function findBy(array $params)
     {
