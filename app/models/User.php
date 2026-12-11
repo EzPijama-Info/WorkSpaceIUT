@@ -14,13 +14,6 @@ class User
         $this->conn = $database->getConnection();
     }
 
-    public function find($id)
-    {
-        $stmt = $this->conn->prepare('SELECT * FROM users WHERE id = :id');
-        $stmt->execute(['id' => $id]);
-        return $stmt->fetch(PDO::FETCH_ASSOC);
-    }
-
     public function findBy(array $params)
     {
         if (!$params || array_diff(array_keys($params), ['id', 'nom', 'email'])) {

@@ -35,7 +35,7 @@ class UserController
         }
 
         $password = password_hash($pwd, PASSWORD_DEFAULT);
-        $enregistrementOk = $this->userModel->add($nom, $email, $password);
+        $this->userModel->add($nom, $email, $password);
         require __DIR__ . '/../views/User/enregistrement.php';
     }
 
@@ -55,7 +55,6 @@ class UserController
             $_SESSION['id'] = $user['id'];
             $_SESSION['nom'] = $user['nom'];
             $_SESSION['email'] = $user['email'];
-            $_SESSION['isAdmin'] = false;
             header('Location: ?c=Home&a=index');
             exit;
         }
@@ -71,26 +70,4 @@ class UserController
         exit;
     }
 
-    function favoris()
-    {
-        if (!isset($_SESSION['id'])) {
-            header('Location: ?c=User&a=connexion');
-            exit;
-        }
-        require __DIR__ . '/../views/User/favoris.php';
-    }
-
-    function profil()
-    {
-        if (!isset($_SESSION['id'])) {
-            header('Location: ?c=User&a=connexion');
-            exit;
-        }
-
-        $user = $this->userModel->find($_SESSION['id']);
-        if (!$user) {
-            $this->deconnexion();
-        }
-        require __DIR__ . '/../views/User/profil.php';
-    }
 }
