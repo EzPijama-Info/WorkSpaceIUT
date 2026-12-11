@@ -8,9 +8,8 @@ use PDO;
 Class Reservation {
     private $conn;
 
-    // tarifs des options et TVA (les tarifs des espaces dans la base sont HT)
-    const PRIX_ECRAN = 5;   // option Écran : forfait
-    const PRIX_CAFE = 3;    // option Café : par heure
+    const PRIX_ECRAN = 5;
+    const PRIX_CAFE = 3;
     const TVA = 0.20;
 
     // Constructeur
@@ -19,8 +18,6 @@ Class Reservation {
         $this->conn = $database->getConnection();
     }
 
-    // Calcul du prix TTC : même formule que le simulateur JavaScript.
-    // Le serveur recalcule toujours le prix : on ne fait pas confiance à celui du navigateur.
     public static function calculerPrix($tarif_horaire, $duree, array $options) {
         $ht = $tarif_horaire * $duree;
         if (in_array('ecran', $options, true)) {
@@ -32,7 +29,6 @@ Class Reservation {
         return round($ht * (1 + self::TVA), 2);
     }
 
-    // Anti-conflit : renvoie true si aucune réservation n'existe pour cet espace à cette date
     public function estDisponible($espace_id, $date) {
         $query = "SELECT COUNT(*) FROM reservations WHERE espace_id = :espace_id AND date_reservation = :date_reservation";
         $stmt = $this->conn->prepare($query);

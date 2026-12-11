@@ -11,8 +11,9 @@ require_once __DIR__ . '/../models/Reservation.php';
 
 class ReservationController {
 
-    private Reservation $reservationModel;
-    private Espace $espaceModel;
+    private $reservationModel;
+    private $espaceModel;
+
 
     public function __construct() {
         $this->reservationModel = new Reservation();
