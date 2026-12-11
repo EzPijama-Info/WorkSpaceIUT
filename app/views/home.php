@@ -17,18 +17,16 @@
         </div>
     </div>
 
-    <div class="liste-espaces">
+    <div class="liste-espaces row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
         <?php foreach ($espaces as $espace): ?>
-            <div class="carte-espace col"
-                 data-capacite="<?= (int) $espace['capacite'] ?>"
-                 data-tarif="<?= (float) $espace['tarif_horaire'] ?>">
+            <div class="carte-espace col" data-capacite="<?= $espace['capacite'] ?>" data-tarif="<?= $espace['tarif_horaire'] ?>">
                 <article class="card h-100">
                     <div class="card-body">
                         <h2 class="card-title h5"><?= htmlspecialchars($espace['nom'], ENT_QUOTES, 'UTF-8') ?></h2>
-                        <p class="card-text"><?= (int) $espace['capacite'] ?> personnes</p>
+                        <p class="card-text"><?= $espace['capacite'] ?> personnes</p>
                         <p class="card-text"><?= number_format((float) $espace['tarif_horaire'], 2, ',', ' ') ?> €/h</p>
                         <p class="card-text"><?= htmlspecialchars($espace['equipements'], ENT_QUOTES, 'UTF-8') ?></p>
-                        <a class="btn btn-outline-primary" href="?c=Reservation&amp;a=ajouter&amp;id=<?= (int) $espace['id'] ?>">Réserver</a>
+                        <a class="btn btn-outline-primary" href="?c=Reservation&amp;a=ajouter&amp;id=<?= $espace['id'] ?>">Réserver</a>
                     </div>
                 </article>
             </div>
