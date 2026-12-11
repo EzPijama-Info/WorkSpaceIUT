@@ -1,6 +1,6 @@
 <?php
 
-namespace App\R301\Model;
+namespace Config;
 
 use PDO;
 use PDOException;
