@@ -3,25 +3,20 @@
 namespace Config;
 
 use PDO;
-use PDOException;
 
 Class Database {
 
-    private $host = 'localhost';
+    private $host = '127.0.0.1';
+    private $port = 3406;
     private $db_name = 'workspaceiut';
     private $username = 'root';
     private $password = '';
-    private $conn;
+    public function getConnection(): PDO {
+        $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->db_name};charset=utf8mb4";
 
-    public function getConnection() {
-        $this->conn = null;
-        try {
-            $this->conn = new PDO("mysql:host=" . $this->host . ";dbname=" . $this->db_name . ";charset=utf8mb4", $this->username, $this->password);
-            $this->conn->setAttribute(PDO :: ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        } catch (PDOException $exception) {
-            echo "Erreur de connexion : " . $exception->getMessage();
-        }
-        return $this->conn;
+        return new PDO($dsn, $this->username, $this->password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        ]);
 
     }
 
