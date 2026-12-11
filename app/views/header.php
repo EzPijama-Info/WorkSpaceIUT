@@ -22,17 +22,9 @@
         <li class="nav-item"><a class="nav-link" href="?c=Home&a=index">Accueil</a></li>
         <?php if (isset($_SESSION['nom'])) : ?>
             <li class="nav-item dropdown border-start ps-2">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <a class="nav-link" aria-expanded="false">
                     Bienvenue <?= htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8') ?>
                 </a>
-                <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="?c=User&a=profil">Mon profil</a></li>
-                    <li><a class="dropdown-item" href="?c=User&a=favoris">Mes recettes favorites</a></li>
-                    <li><a class="dropdown-item" href="?c=Recette&a=ajouter">Ajouter une recette</a></li>
-                    <?php if ((int) ($_SESSION['isAdmin'] ?? 0) === 1) : ?>
-                        <li><a class="dropdown-item" href="?c=Commentaire&a=index">Liste des commentaires</a></li>
-                    <?php endif; ?>
-                </ul>
             </li>
         <?php endif; ?>
     </ul>
