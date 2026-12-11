@@ -24,7 +24,7 @@
                     <div class="card-body">
                         <h2 class="card-title h5"><?= htmlspecialchars($espace['nom'], ENT_QUOTES, 'UTF-8') ?></h2>
                         <p class="card-text"><?= $espace['capacite'] ?> personnes</p>
-                        <p class="card-text"><?= number_format((float) $espace['tarif_horaire'], 2, ',', ' ') ?> €/h</p>
+                        <p class="card-text"><?= number_format( $espace['tarif_horaire'], 2, ',', ' ') ?> €/h</p>
                         <p class="card-text"><?= htmlspecialchars($espace['equipements'], ENT_QUOTES, 'UTF-8') ?></p>
                         <a class="btn btn-outline-primary" href="?c=Reservation&amp;a=ajouter&amp;id=<?= $espace['id'] ?>">Réserver</a>
                     </div>

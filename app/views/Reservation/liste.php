@@ -20,11 +20,11 @@
                     <tr>
                         <td><?= htmlspecialchars($reservation['nom'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars($reservation['date_reservation'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= (int) $reservation['duree'] ?> h</td>
-                        <td><?= number_format((float) $reservation['prix_total'], 2, ',', ' ') ?> €</td>
+                        <td><?= $reservation['duree'] ?> h</td>
+                        <td><?= number_format( $reservation['prix_total'], 2, ',', ' ') ?> €</td>
                         <td>
                             <form method="post" action="?c=Reservation&amp;a=annuler">
-                                <input type="hidden" name="id" value="<?= (int) $reservation['id'] ?>">
+                                <input type="hidden" name="id" value="<?= $reservation['id'] ?>">
                                 <input type="hidden" name="jeton" value="<?= htmlspecialchars($jetonAnnulation, ENT_QUOTES, 'UTF-8') ?>">
                                 <button type="submit" class="btn btn-outline-danger">Annuler</button>
                             </form>

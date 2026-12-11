@@ -1,6 +1,5 @@
 <h1>Réserver un espace</h1>
 
-<!-- erreurs de la validation JavaScript -->
 <div id="erreursForm" class="alert alert-danger d-none"></div>
 
 <form id="formReservation" action="?c=Reservation&a=enregistrer" method="post" novalidate
@@ -13,10 +12,10 @@
         <select class="form-select" name="espace_id" id="espace_id" required>
             <option value="">-- Choisir un espace --</option>
             <?php foreach ($espaces as $espace) { ?>
-                <option value="<?php echo (int) $espace['id']; ?>"
+                <option value="<?php echo $espace['id']; ?>"
                         data-tarif="<?php echo htmlspecialchars($espace['tarif_horaire']); ?>"
                         <?php echo $espace['id'] == $espaceChoisi ? 'selected' : ''; ?>>
-                    <?php echo htmlspecialchars($espace['nom']); ?> (<?php echo (int) $espace['capacite']; ?> pers. - <?php echo htmlspecialchars($espace['tarif_horaire']); ?> € HT/h)
+                    <?php echo htmlspecialchars($espace['nom']); ?> (<?php echo $espace['capacite']; ?> pers. - <?php echo htmlspecialchars($espace['tarif_horaire']); ?> € HT/h)
                 </option>
             <?php } ?>
         </select>
@@ -51,7 +50,6 @@
         </div>
     </div>
 
-    <!-- montant mis à jour en direct par scripts.js -->
     <div class="alert alert-info">
         Total estimé : <strong id="total">0,00</strong> € TTC
         <small>(HT : <span id="totalHT">0,00</span> € + TVA <?php echo htmlspecialchars(\App\Models\Reservation::TVA * 100); ?> %)</small>
