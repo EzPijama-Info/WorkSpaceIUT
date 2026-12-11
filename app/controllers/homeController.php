@@ -2,13 +2,9 @@
 
 namespace App\Controller;
 
-
-use Config\Database;
 use App\Models\Espace;
-
 require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../models/Espace.php';
-
 class homeController {
     public function home()
     {

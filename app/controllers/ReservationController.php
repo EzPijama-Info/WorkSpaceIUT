@@ -1,53 +1,40 @@
 <?php
-
 namespace App\Controllers;
-
 use App\Models\Espace;
 use App\Models\Reservation;
-
 require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../models/Espace.php';
 require_once __DIR__ . '/../models/Reservation.php';
-
 class ReservationController {
-
     private $reservationModel;
     private $espaceModel;
-
-
-    public function __construct() {
+    public function __construct(){
         $this->reservationModel = new Reservation();
         $this->espaceModel = new Espace();
     }
-
-    public function disponibilite(): void {
+    public function disponibilite(){
         $espaceId = filter_var($_GET['espace_id'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         $date = $_GET['date_reservation'] ?? '';
         if ($espaceId === false || $this->erreurDate($date) !== null) {
             $this->json(['erreur' => 'Choisissez un espace et une date future valides.'], 400);
             return;
         }
-
         if (!$this->espaceModel->trouver($espaceId)) {
             $this->json(['erreur' => 'Espace inconnu.'], 404);
             return;
         }
-
         $this->json(['disponible' => $this->reservationModel->estDisponible($espaceId, $date)]);
     }
-
-    public function mesReservations(): void {
+    public function mesReservations(){
         if (!isset($_SESSION['id'])) {
             header('Location: ?c=User&a=connexion');
             return;
         }
-
-        $reservations = $this->reservationModel->pourUtilisateur((int) $_SESSION['id']);
+        $reservations = $this->reservationModel->pourUtilisateur($_SESSION['id']);
         $jetonAnnulation = $_SESSION['jeton_annulation'] ??= bin2hex(random_bytes(32));
         require __DIR__ . '/../views/Reservation/liste.php';
     }
-
-    public function annuler(): void {
+    public function annuler(){
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header('Allow: POST');
             $this->json(['erreur' => 'Méthode non autorisée.'], 405);
@@ -57,34 +44,29 @@ class ReservationController {
             $this->json(['erreur' => 'Connectez-vous pour annuler une réservation.'], 401);
             return;
         }
-
         $jeton = $_POST['jeton'] ?? '';
         if (!is_string($jeton) || !isset($_SESSION['jeton_annulation']) || !hash_equals($_SESSION['jeton_annulation'], $jeton)) {
             $this->json(['erreur' => 'Rechargez la page avant de réessayer.'], 403);
             return;
         }
-
         $id = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         if ($id === false) {
             $this->json(['erreur' => 'Réservation invalide.'], 400);
             return;
         }
-        if (!$this->reservationModel->annuler($id, (int) $_SESSION['id'])) {
+        if (!$this->reservationModel->annuler($id,$_SESSION['id'])) {
             $this->json(['erreur' => 'Réservation introuvable.'], 404);
             return;
         }
-
         $this->json(['annulee' => true]);
     }
-
-    private function json(array $donnees, int $statut = 200): void {
+    private function json(array $donnees, int $statut = 200){
         http_response_code($statut);
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store');
         echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
     }
-
-    private function erreurDate(mixed $date): ?string {
+    private function erreurDate(mixed $date){
         if (!is_string($date) || !preg_match('/\A\d{4}-\d{2}-\d{2}\z/', $date)) {
             return 'La date est obligatoire (format AAAA-MM-JJ).';
         }
@@ -110,9 +92,9 @@ class ReservationController {
             header('Location: ?c=Home&a=index');
             exit;
         }
-        $espace_id = (int) ($_POST['espace_id'] ?? 0);
+        $espace_id =($_POST['espace_id'] ?? 0);
         $date = $_POST['date_reservation'] ?? '';
-        $duree = (int) ($_POST['duree'] ?? 0);
+        $duree =($_POST['duree'] ?? 0);
         $optionsRecues = $_POST['options'] ?? [];
         $options = is_array($optionsRecues) ? array_intersect(['ecran', 'cafe'], array_filter($optionsRecues, 'is_string')) : [];
         $erreurs = [];
@@ -135,7 +117,7 @@ class ReservationController {
             header('Location: ?c=Reservation&a=ajouter&id=' . $espace_id);
             exit;
         }
-        $prix_total = Reservation::calculerPrix((float) $espace['tarif_horaire'], $duree, $options);
+        $prix_total = Reservation::calculerPrix($espace['tarif_horaire'], $duree, $options);
         if ($this->reservationModel->add($espace_id, $_SESSION['id'], $date, $duree, implode(',', $options), $prix_total) === false) {
             $_SESSION['message'] = ['danger' => "Cet espace vient d'être réservé à cette date."];
             header('Location: ?c=Reservation&a=ajouter&id=' . $espace_id);
