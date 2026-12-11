@@ -7,6 +7,7 @@ require_once(__DIR__.DIRECTORY_SEPARATOR.'..'.DIRECTORY_SEPARATOR.'app'.DIRECTOR
 $pageTrouvee = true;
 $controller = isset($_GET['c'])? $_GET['c'] : 'Home';
 $action = isset($_GET['a'])? $_GET['a'] : 'index';
+
 switch ($controller) {
     case 'User':
         $userController = new UserController();
@@ -33,24 +34,6 @@ switch ($controller) {
         }
         break;
 
-    case 'Reservation':
-        $reservationController = new \App\Controllers\ReservationController();
-        switch ($action) {
-            case 'ajouter':
-                $reservationController->ajouter($id);
-                break;
-
-            case 'enregistrer':
-                $reservationController->enregistrer();
-                break;
-
-            default:
-                $_SESSION['message'] = ['danger' => 'Page de réservation non trouvée'];
-                header('Location: ?c=home');
-                break;
-        }
-        break;
-
     case 'Home':
         $HomeController = new \App\Controller\homeController();
         switch ($action) {
@@ -63,12 +46,12 @@ switch ($controller) {
         }
         break;
     case 'Reservation':
-        require_once __DIR__ . '/../app/controllers/ReservationController.php';
         try {
             $reservationController = new \App\Controllers\ReservationController();
             switch ($action) {
                 case 'ajouter':
-                    $reservationController->ajouter(filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT));
+                    $espaceId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                    $reservationController->ajouter($espaceId ?: null);
                     break;
                 case 'enregistrer':
                     $reservationController->enregistrer();
