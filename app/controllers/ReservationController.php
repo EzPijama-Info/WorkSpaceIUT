@@ -33,6 +33,7 @@ class ReservationController {
         $reservations = $this->reservationModel->pourUtilisateur($_SESSION['id']);
         $jetonAnnulation = $_SESSION['jeton_annulation'] ??= bin2hex(random_bytes(32));
         require __DIR__ . '/../views/Reservation/liste.php';
+        exit;
     }
     public function annuler(){
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
