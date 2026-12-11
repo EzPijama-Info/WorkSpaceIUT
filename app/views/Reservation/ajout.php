@@ -61,4 +61,4 @@
         <button type="submit" class="btn btn-primary" id="enregistrer">Confirmer la réservation</button>
     </div>
 </form>
-<script src="./script.js" defer></script>
+<script src="./js/script.js" defer></script>
